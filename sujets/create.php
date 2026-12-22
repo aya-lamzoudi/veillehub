@@ -41,10 +41,8 @@ $err=[];
         ]); 
         header ("Location: ./index.php");
         exit;
-    }else{
-       $err_message=implode("<br>",$err);
-       
     }
+    
  }
 
 

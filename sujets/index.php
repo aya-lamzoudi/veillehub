@@ -11,31 +11,38 @@ $stmt = $pdo-> prepare($sql);
 $stmt ->execute();
 $resulte=$stmt->fetchAll();
 
-// suppression 
-if($_SERVER["REQUEST_METHOD"]=="POST"){
-    $id=$_POST["id"];
-    $sql=" SELECT COUNT(*) FROM sujets INNER JOIN presentations 
-    ON presentations.sujet_id=sujets.id WHERE sujets.id=$id";
-    $exit=$pdo->query($sql)->fetchColumn();
-    // echo "jkdgioze". $exit;
-    if($exit !=0){
-        $err="Ce sujet a déjà été présenté : il ne peut pas être supprimé.";
-        $succes="";
-        
-    }else{
-        echo ("laa");
-        $sql="DELETE FROM sujets WHERE id=$id";
-        $stmt=$pdo->prepare($sql);
-        $stmt->execute();
-        $succes="Sujet supprimé avec succès.";
-        $err="";
-        header ("Location: index.php");
-        exit;
 
-    };
-
-
+if(isset($_GET['deleted']) && $_GET['deleted']=="ok"){
+     $succes="Sujet supprimé avec succès.";
+}else if(isset($_GET['deleted']) && $_GET['deleted']=="notok"){
+    $err="Ce sujet a déjà été présenté : il ne peut pas être supprimé.";
 }
+
+// suppression 
+// if($_SERVER["REQUEST_METHOD"]=="POST"){
+//     $id=$_POST["id"];
+//     $sql=" SELECT COUNT(*) FROM sujets INNER JOIN presentations 
+//     ON presentations.sujet_id=sujets.id WHERE sujets.id=$id";
+//     $exit=$pdo->query($sql)->fetchColumn();
+//     // echo "jkdgioze". $exit;
+//     if($exit !=0){
+//         $err="Ce sujet a déjà été présenté : il ne peut pas être supprimé.";
+//         $succes="";
+        
+//     }else{
+//         echo ("laa");
+//         $sql="DELETE FROM sujets WHERE id=$id";
+//         $stmt=$pdo->prepare($sql);
+//         $stmt->execute();
+//         $succes="Sujet supprimé avec succès.";
+//         $err="";
+//         header ("Location: index.php?deleted=ok");
+//         exit;
+
+//     };
+
+
+// }
 
 
 ?>
@@ -129,7 +136,8 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
                 <td><?= htmlspecialchars($resulte["nom_prenom"])?></td>
                 <td class="actions">
                     <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=<?=htmlspecialchars($resulte["id"])?>">Modifier</a>
-                    <form method="post" action="#">
+                    <form method="post" action="./delete.php">
+                        
                         <input type="hidden" name="id" value="<?=htmlspecialchars($resulte["id"])?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
                     </form>

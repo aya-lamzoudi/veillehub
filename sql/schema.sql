@@ -25,7 +25,7 @@ CREATE TABLE sujets (
     formateur_id INT NOT NULL,
 
     FOREIGN KEY (formateur_id)
-        REFERENCES formateurs(id)
+    REFERENCES formateurs(id)
 );
 
 -- TABLE APPRENANTS
@@ -52,7 +52,7 @@ CREATE TABLE presentations (
 
     FOREIGN KEY (sujet_id)
         REFERENCES sujets(id)
-        ON DELETE RESTRICT,
+        ON DELETE RESTRICT, 
 
     UNIQUE (apprenant_id, sujet_id)
 );

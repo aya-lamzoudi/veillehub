@@ -21,11 +21,12 @@
 // Note moyenne par sujet
 
 $sql="SELECT titre ,ROUND(AVG(presentations.note),2) AS moynne FROM sujets
-JOIN presentations ON presentations.sujet_id= sujets.id
-WHERE presentations.note IS NOT NULL
+LEFT JOIN presentations ON presentations.sujet_id= sujets.id
+
 GROUP BY titre";
 
 $sujets= $pdo-> query($sql)->fetchAll();
+
 
 
 //   Présentations par catégorie
@@ -67,12 +68,12 @@ $apprenants = $pdo-> query($sql)->fetchAll();
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="index.html">Statistiques</a>
-            <a href="sujets/index.html">Sujets</a>
-            <a href="apprenants/index.html">Apprenants</a>
-            <a href="presentations/index.html">Présentations</a>
+            <a href="index.php">Statistiques</a>
+            <a href="sujets/index.php">Sujets</a>
+            <a href="apprenants/index.php">Apprenants</a>
+            <a href="presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -111,7 +112,7 @@ $apprenants = $pdo-> query($sql)->fetchAll();
         <h2>Note moyenne par sujet</h2>
         <ul class="list">
             <?php foreach($sujets as $sujet):?>
-            <li><span><?= htmlspecialchars($sujet["titre"])?></span><strong><?= htmlspecialchars($sujet["moynne"])?></strong></li>
+            <li><span><?= htmlspecialchars($sujet["titre"])?></span><strong><?= $sujet["moynne"] ?? 0?></strong></li>
             <!-- <li><span>Les jointures SQL</span><strong>15.0</strong></li>
             <li><span>Git : les branches</span><strong>13.8</strong></li> -->
             <?php endforeach; ?>
@@ -163,7 +164,7 @@ $apprenants = $pdo-> query($sql)->fetchAll();
                     break;
 
             }
-?>
+              ?>
 
         <li>
             <span><?= htmlspecialchars($sujet["titre"]) ?></span>
