@@ -17,8 +17,8 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
     $sql=" SELECT COUNT(*) FROM sujets INNER JOIN presentations 
     ON presentations.sujet_id=sujets.id WHERE sujets.id=$id";
     $exit=$pdo->query($sql)->fetchColumn();
-
-    if($exit){
+    // echo "jkdgioze". $exit;
+    if($exit !=0){
         $err="Ce sujet a déjà été présenté : il ne peut pas être supprimé.";
         $succes="";
         
@@ -29,10 +29,11 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
         $stmt->execute();
         $succes="Sujet supprimé avec succès.";
         $err="";
+        header ("Location: index.php");
+        exit;
+
     };
 
-
-    
 
 }
 
@@ -73,7 +74,7 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
 </div>
 
 <!-- Message de succès -->
-<?php if($succes !== ""): ?>
+<?php if($succes!==""): ?>
     <div class="alert alert-success">
         <?= htmlspecialchars($succes) ?>
     </div>
