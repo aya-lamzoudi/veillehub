@@ -1,3 +1,56 @@
+
+<?php
+ require "../config/database.php";
+
+ $formateurs=$pdo->query("SELECT id, nom_prenom FROM formateurs")->fetchAll();
+
+$err=[];
+ if($_SERVER["REQUEST_METHOD"] == "POST"){
+    $titre= trim($_POST["titre"]);
+    $categorie=$_POST["categorie"];
+    $difficulte=$_POST["difficulte"];
+    $formateur_id=$_POST["formateur_id"];
+    $description = trim($_POST["description"] ?? "");
+     $description = $description === "" ? NULL : $description;
+    $err=[];
+
+    if($titre===""){
+            $err[]="Le titre est obligatoire.";
+    }elseif(strlen($titre)<3){
+         $err[]="invalid titre";
+    }
+    if($categorie==""){
+        $err[]="categorie est obligatoire.";
+    }
+    if($difficulte==""){
+        $err[]="difficulte est obligatoire.";
+    }
+    if($formateur_id==""){
+          $err[]="le formateure est obligatoire.";
+    }
+    if(COUNT($err)==0){
+       $sql="INSERT INTO sujets(titre,categorie,difficulte,description,formateur_id)
+        VALUES(:titre,:categorie,:difficulte,:description,:formateur_id)";
+        $stmt=$pdo->prepare($sql);
+        $stmt->execute([
+            ":titre"=>$titre,
+            ":categorie"=>$categorie,
+            ":difficulte"=>$difficulte,
+            ":description"=>$description,
+            ":formateur_id"=>$formateur_id,
+        ]); 
+        header ("Location: ./index.php");
+        exit;
+    }else{
+       $err_message=implode("<br>",$err);
+       
+    }
+ }
+
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,12 +63,12 @@
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="../index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="../index.html">Statistiques</a>
-            <a href="../sujets/index.html">Sujets</a>
-            <a href="../apprenants/index.html">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../index.php">Statistiques</a>
+            <a href="../sujets/index.php">Sujets</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -26,16 +79,20 @@
         <h1>Ajouter un sujet</h1>
         <p class="subtitle">Un nouveau sujet de veille pour la classe.</p>
     </div>
-    <a class="btn btn-light" href="../sujets/index.html">← Retour à la liste</a>
+    <a class="btn btn-light" href="../sujets/index.php">← Retour à la liste</a>
 </div>
 
 <!-- Message d'erreur -->
+<?php if(COUNT($err)!=0):?> 
 <div class="alert alert-error">
     Merci de corriger les erreurs suivantes :
     <ul>
-        <li>Le titre est obligatoire.</li>
+       <?php foreach($err as $err_message): ?>
+        <li><?=$err_message?></li>
+    <?php endforeach ?>
     </ul>
 </div>
+<?php endif;?>
 
 <!-- Formulaire -->
 <section class="card">
@@ -72,8 +129,10 @@
             <label for="formateur_id">Proposé par</label>
             <select id="formateur_id" name="formateur_id">
                 <option value="">— Choisir un formateur —</option>
-                <option value="1">Karim Alaoui</option>
-                <option value="2">Nadia Chraibi</option>
+                <?php foreach($formateurs as $formateur):?>
+                <option value="<?=htmlspecialchars($formateur["id"])?>"><?=htmlspecialchars($formateur["nom_prenom"])?></option>
+                <?php endforeach;?>
+               
             </select>
         </div>
 
@@ -84,7 +143,7 @@
 
         <div class="form-actions">
             <button class="btn" type="submit">Enregistrer</button>
-            <a class="btn btn-light" href="../sujets/index.html">Annuler</a>
+            <a class="btn btn-light" href="../sujets/index.php">Annuler</a>
         </div>
     </form>
 </section>
