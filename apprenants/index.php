@@ -1,4 +1,29 @@
+<?php 
+  
+  require __DIR__ . "/../config/database.php";
 
+  $sql="SELECT * FROM apprenants";
+  $apprenants= $pdo->query($sql)->fetchAll();
+  $succes="";
+  $err="";
+
+  if(isset($_GET['deleted']) && $_GET['deleted']=="ok"){
+     $succes="apprenant supprimé avec succès.";
+  }
+
+if(isset($_GET['update']) && $_GET['update']=="ok"){
+     $succes="apprenant modifier avec succès.";
+} 
+
+if(isset($_GET['add']) && $_GET['add']=="ok"){
+     $succes="apprenant ajouter avec succès.";
+}elseif(isset($_GET['add']) && $_GET['add']=="existe"){
+    $err="cette apprenant deja exit";
+    
+}
+
+
+?>
 
 
 <!DOCTYPE html>
@@ -13,12 +38,12 @@
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="../index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="../index.html">Statistiques</a>
-            <a href="../sujets/index.html">Sujets</a>
-            <a href="../apprenants/index.html">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../index.php">Statistiques</a>
+            <a href="../sujets/index.php">Sujets</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -29,51 +54,49 @@
         <h1>Apprenants</h1>
         <p class="subtitle">Les apprenants de la classe.</p>
     </div>
-    <a class="btn" href="../apprenants/create.html">+ Ajouter un apprenant</a>
+    <a class="btn" href="../apprenants/create.php">+ Ajouter un apprenant</a>
 </div>
+<!-- Message d'erreur -->
+<?php if($err !== ""): ?>
+    <div class="alert alert-error">
+        <?= htmlspecialchars($err) ?? ''?>
+    </div>
+<?php endif; ?>
 
 <!-- Message de succès -->
-<div class="alert alert-success">L'apprenant a bien été enregistré.</div>
+ <?php if($succes !== ""):?>
+<div class="alert alert-success"><?= htmlspecialchars($succes)?></div>
+<?php endif;?>
 
 <!-- Tableau des apprenants -->
 <section class="card table-wrap">
     <table>
         <thead>
             <tr>
-                <th>Nom</th>
-                <th>Prénom</th>
+                <th>username</th>
+                <!-- <th>Prénom</th> -->
                 <th>Email</th>
                 <th>Classe</th>
                 <th>Actions</th>
             </tr>
         </thead>
         <tbody>
+            <?php foreach($apprenants as $apprenant):?>
             <tr>
-                <td>Idrissi</td>
-                <td>Salma</td>
-                <td>salma.idrissi@example.com</td>
-                <td><span class="badge">A1</span></td>
+                <td><?= htmlspecialchars($apprenant["username"])?></td>
+                <!-- <td>Salma</td> -->
+                <td><?= htmlspecialchars($apprenant["email"])?></td>
+                <td><span class="badge"><?= htmlspecialchars($apprenant["classe"])?></span></td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../apprenants/edit.html?id=1">Modifier</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="1">
+                    <a class="btn btn-light btn-sm" href="../apprenants/edit.php?id=<?= htmlspecialchars($apprenant["id"])?>">Modifier</a>
+                    <form method="post" action="../apprenants/delete.php">
+                        <input type="hidden" name="id" value="<?= htmlspecialchars($apprenant["id"])?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
                     </form>
                 </td>
             </tr>
-            <tr>
-                <td>Amrani</td>
-                <td>Yassine</td>
-                <td>yassine.amrani@example.com</td>
-                <td><span class="badge">A1</span></td>
-                <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../apprenants/edit.html?id=2">Modifier</a>
-                    <form method="post" action="#">
-                        <input type="hidden" name="id" value="2">
-                        <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
-                    </form>
-                </td>
-            </tr>
+            <?php endforeach;?>
+            
         </tbody>
     </table>
 </section>
