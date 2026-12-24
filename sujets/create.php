@@ -1,6 +1,6 @@
 
 <?php
- require "../config/database.php";
+  require __DIR__ . "/../config/database.php";
 
  $formateurs=$pdo->query("SELECT id, nom_prenom FROM formateurs")->fetchAll();
 
@@ -11,7 +11,7 @@ $err=[];
     $difficulte=$_POST["difficulte"];
     $formateur_id=$_POST["formateur_id"];
     $description = trim($_POST["description"] ?? "");
-     $description = $description === "" ? NULL : $description;
+    $description = $description === "" ? NULL : $description;
     $err=[];
 
     if($titre===""){
@@ -39,7 +39,7 @@ $err=[];
             ":description"=>$description,
             ":formateur_id"=>$formateur_id,
         ]); 
-        header ("Location: ./index.php");
+        header ("Location: ./index.php?add=ok");
         exit;
     }
     
@@ -105,7 +105,7 @@ $err=[];
                 <label for="categorie">Catégorie</label>
                 <select id="categorie" name="categorie">
                     <option value="">— Choisir —</option>
-                    <option value="front">Frontend</option>
+                    <option value="front" <?php if($Categorie == "bdd" )echo "selected" ?>>Frontend</option>
                     <option value="back">Backend</option>
                     <option value="bdd">Base de données</option>
                     <option value="outils">Outils</option>

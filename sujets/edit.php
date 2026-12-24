@@ -1,5 +1,5 @@
 <?php
- require "../config/database.php";
+require __DIR__ . "/../config/database.php";
 
 $formateurs=$pdo->query("SELECT id, nom_prenom FROM formateurs")->fetchAll();
 //  print_r($formateurs);
@@ -47,7 +47,7 @@ $formateurs=$pdo->query("SELECT id, nom_prenom FROM formateurs")->fetchAll();
             ":description"=>$description,
             ":formateur_id"=>$formateur_id,
         ]); 
-        header ("Location: ./index.php");
+        header ("Location: ./index.php?update=ok");
         exit;
     }
  }

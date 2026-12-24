@@ -7,7 +7,7 @@ if($_SERVER["REQUEST_METHOD"]=="POST"){
     $sql=" SELECT COUNT(*) FROM sujets INNER JOIN presentations 
     ON presentations.sujet_id=sujets.id WHERE sujets.id=$id";
     $exit=$pdo->query($sql)->fetchColumn();
-    // echo "jkdgioze". $exit;
+    
     if($exit !=0){
       
         header ("Location: index.php?deleted=notok");
