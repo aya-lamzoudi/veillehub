@@ -48,20 +48,20 @@ INSERT INTO apprenants (username, email, classe) VALUES
 INSERT INTO presentations
 (apprenant_id, sujet_id, date_presentation, note, feedback) VALUES
 
-(1, 1, '2026-12-15', 18, 'Très bonne présentation'),
-(2, 2, '2026-12-16', 16, 'Bon travail'),
-(3, 3, '2026-12-16', 14, 'Peut mieux expliquer'),
-(4, 4, '2026-12-17', 19, 'Excellent travail'),
-(5, 5, '2026-12-17', 17, 'Bonne maîtrise du sujet'),
+(24, 1, '2026-12-15', 18, 'Très bonne présentation'),
+(23, 2, '2026-12-16', 16, 'Bon travail'),
+(13, 3, '2026-12-16', 14, 'Peut mieux expliquer'),
+(14, 4, '2026-12-17', 19, 'Excellent travail'),
+(15, 5, '2026-12-17', 17, 'Bonne maîtrise du sujet'),
 
-(6, 6, '2026-12-18', NULL, NULL),
-(7, 7, '2026-12-18', 15, 'Présentation claire'),
-(8, 8, '2026-12-19', NULL, NULL),
-(9, 1, '2026-12-19', 13, 'Bon effort'),
+(16, 6, '2026-12-18', NULL, NULL),
+(17, 7, '2026-12-18', 15, 'Présentation claire'),
+(18, 8, '2026-12-19', NULL, NULL),
+(19, 1, '2026-12-19', 13, 'Bon effort'),
 
-(10, 2, '2026-12-20', 20, 'Excellent'),
-(1, 3, '2026-12-20', 16, 'Bonne progression'),
-(2, 4, '2026-12-21', NULL, NULL),
-(3, 5, '2026-12-21', 18, 'Très bien'),
-(4, 6, '2026-12-21', 12, 'À améliorer'),
-(5, 7, '2026-12-21', 17, 'Bon travail');
+(20, 2, '2026-12-20', 20, 'Excellent'),
+(21, 3, '2026-12-20', 16, 'Bonne progression'),
+(22, 4, '2026-12-21', NULL, NULL),
+(13, 5, '2026-12-21', 18, 'Très bien'),
+(14, 6, '2026-12-21', 12, 'À améliorer'),
+(15, 7, '2026-12-21', 17, 'Bon travail');

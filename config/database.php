@@ -15,7 +15,7 @@
           PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         ]
   );
-//   echo "ghj";
+
   }catch(PDOEXCEPTION $err){
     die('Connexion impossible : '. $err->getMessage() );
   }

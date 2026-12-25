@@ -93,15 +93,15 @@ $apprenants = $pdo-> query($sql)->fetchAll();
         <div class="kpi-label">Apprenants</div>
     </div>
     <div class="kpi">
-        <div class="kpi-value"><?= htmlspecialchars($number_sujet) ?></div>
+        <div class="kpi-value"><?= htmlspecialchars($number_sujet ?? 0) ?></div>
         <div class="kpi-label">Sujets de veille</div>
     </div>
     <div class="kpi">
-        <div class="kpi-value"><?= htmlspecialchars($number_presentation) ?></div>
+        <div class="kpi-value"><?= htmlspecialchars($number_presentation ?? 0) ?></div>
         <div class="kpi-label">Présentations</div>
     </div>
     <div class="kpi">
-        <div class="kpi-value"><?= htmlspecialchars($number_moynne_note) ?></div>
+        <div class="kpi-value"><?= htmlspecialchars($number_moynne_note ?? 0) ?></div>
         <div class="kpi-label">Note moyenne / 20</div>
     </div>
 </section>
@@ -112,7 +112,7 @@ $apprenants = $pdo-> query($sql)->fetchAll();
         <h2>Note moyenne par sujet</h2>
         <ul class="list">
             <?php foreach($sujets as $sujet):?>
-            <li><span><?= htmlspecialchars($sujet["titre"])?></span><strong><?= $sujet["moynne"] ?? 0?></strong></li>
+            <li><span><?= htmlspecialchars($sujet["titre"])?></span><strong><?= $sujet["moynne"] ?? "n'est pas noté" ?></strong></li>
             <!-- <li><span>Les jointures SQL</span><strong>15.0</strong></li>
             <li><span>Git : les branches</span><strong>13.8</strong></li> -->
             <?php endforeach; ?>
